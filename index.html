@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For My Love ❤️</title>
+
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        font-family: "Segoe UI", sans-serif;
+        background: black;
+        color: white;
+      }
+
+      .background {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at center, #330033, #000000 70%);
+        z-index: 0;
+      }
+
+      #heartCanvas {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+      }
+
+      .container {
+        position: relative;
+        z-index: 2;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .title {
+        font-size: 26px;
+        margin-bottom: 20px;
+        text-shadow: 0 0 25px #ff3399;
+        transition: 0.6s;
+      }
+
+      .photo-wrapper {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .polaroid {
+        width: 150px;
+        background: white;
+        padding: 10px 10px 35px;
+        border-radius: 15px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+        opacity: 0;
+        transition: 1.2s cubic-bezier(0.23, 1.01, 0.32, 1);
+      }
+
+      .polaroid img {
+        width: 100%;
+        border-radius: 10px;
+      }
+
+      .left {
+        transform: translateX(-200px) rotate(-10deg);
+      }
+      .right {
+        transform: translateX(200px) rotate(10deg);
+      }
+      .show {
+        opacity: 1;
+        transform: translateX(0) rotate(0);
+      }
+
+      .name {
+        margin-top: 20px;
+        font-size: 22px;
+        font-weight: bold;
+        background: linear-gradient(90deg, #ff0066, #ff99cc);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 0 30px #ff3399;
+        opacity: 0;
+        transition: 1s;
+      }
+      .show-name {
+        opacity: 1;
+      }
+
+      .romantic {
+        margin-top: 15px;
+        font-size: 15px;
+        color: #ff99cc;
+        max-width: 320px;
+        line-height: 1.6;
+        opacity: 0;
+        transition: 1s;
+        min-height: 60px;
+      }
+      .show-text {
+        opacity: 1;
+      }
+
+      .start-btn {
+        margin-top: 25px;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 40px;
+        background: linear-gradient(45deg, #ff0066, #ff3399);
+        color: white;
+        font-size: 15px;
+        cursor: pointer;
+        box-shadow: 0 10px 25px rgba(255, 0, 100, 0.6);
+        transition: 0.3s;
+      }
+      .start-btn:hover {
+        transform: scale(1.05);
+      }
+
+      @media (max-width: 500px) {
+        .photo-wrapper {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="background"></div>
+    <canvas id="heartCanvas"></canvas>
+
+    <div class="container">
+      <div class="title" id="title">Selamat Hari Valentine ❤️</div>
+
+      <div class="photo-wrapper">
+        <div class="polaroid left" id="photo1">
+          <img src="photo1.jpg" />
+        </div>
+
+        <div class="polaroid right" id="photo2">
+          <img src="photo2.jpg" />
+        </div>
+      </div>
+
+      <div class="name" id="name">Chelsea Felicia ❤️</div>
+
+      <div class="romantic" id="romanticText"></div>
+
+      <button class="start-btn" onclick="startLove()">
+        Klik Untuk Mulai ❤️
+      </button>
+
+      <audio id="music" loop>
+        <source
+          src="penjaga_short.mp3"
+          type="audio/mpeg"
+        />
+      </audio>
+    </div>
+
+    <script>
+      /* HEART PARTICLES */
+      const canvas = document.getElementById("heartCanvas");
+      const ctx = canvas.getContext("2d");
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      let hearts = [];
+      for (let i = 0; i < 80; i++) {
+        hearts.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          size: Math.random() * 5 + 2,
+          speed: Math.random() * 0.6 + 0.2,
+        });
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#ff3399";
+        ctx.globalAlpha = 0.3;
+
+        hearts.forEach((h) => {
+          ctx.beginPath();
+          ctx.arc(h.x, h.y, h.size, 0, Math.PI * 2);
+          ctx.fill();
+          h.y += h.speed;
+          if (h.y > canvas.height) h.y = 0;
+        });
+
+        requestAnimationFrame(animate);
+      }
+      animate();
+
+      /* TYPING EFFECT */
+      const message = `Kamu adalah alasan aku percaya bahwa cinta itu nyata.
+Setiap detik bersamamu adalah hadiah terindah dalam hidupku ❤️`;
+
+      let typed = false;
+
+      function typeText() {
+        if (typed) return;
+        typed = true;
+
+        let el = document.getElementById("romanticText");
+        el.innerHTML = "";
+        let i = 0;
+
+        let interval = setInterval(() => {
+          el.innerHTML += message[i];
+          i++;
+          if (i >= message.length) clearInterval(interval);
+        }, 40);
+      }
+
+      /* BUTTON FUNCTION */
+      function startLove() {
+        const music = document.getElementById("music");
+        music.volume = 0.6;
+        music.play().catch(() => {});
+
+        document.querySelector(".start-btn").style.display = "none";
+        document.getElementById("title").style.opacity = "0";
+
+        setTimeout(() => {
+          document.getElementById("photo1").classList.add("show");
+        }, 400);
+
+        setTimeout(() => {
+          document.getElementById("photo2").classList.add("show");
+        }, 800);
+
+        setTimeout(() => {
+          document.getElementById("name").classList.add("show-name");
+        }, 1400);
+
+        setTimeout(() => {
+          document.getElementById("romanticText").classList.add("show-text");
+          typeText();
+        }, 1800);
+      }
+    </script>
+  </body>
+</html>
